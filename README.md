@@ -1,7 +1,7 @@
 # ApkChecker
-原应用由[By_syk](https://github.com/by-syk)开发，此项目仅进行了外围修改，使Android SDK 24-33显示对应的安卓版本。
+原应用由[By_syk](https://github.com/by-syk)开发，此项目仅进行了外围修改，使Android SDK 24-36显示对应的安卓版本。
 ## Build
-使用[Apktool](https://apktool.org/docs/install/)，在项目根目录下运行
+使用[Apktool 2.12.1+](https://apktool.org/docs/install/)，在项目根目录下运行
 ```
 apktool b .\ApkChecker
 ```
