@@ -6,10 +6,10 @@
     <public type="layout" name="activity_hello" id="0x7f040001" />
     <public type="layout" name="activity_main" id="0x7f040002" />
     <public type="layout" name="dialog_set_installer" id="0x7f040003" />
+    <public type="layout" name="dialog_set_installer_light" id="0x7f040004" />
     <public type="layout" name="table_installed" id="0x7f040005" />
     <public type="layout" name="table_rows" id="0x7f040006" />
     <public type="layout" name="table_uninstalled" id="0x7f040007" />
-    <public type="layout" name="dialog_set_installer_light" id="0x7f040004" />
     <public type="string" name="dia_title_set_installer" id="0x7f050000" />
     <public type="string" name="menu_set_installer" id="0x7f050001" />
     <public type="string" name="toast_no_system_installer" id="0x7f050002" />
@@ -138,14 +138,14 @@
     <public type="dimen" name="span_vertical" id="0x7f070003" />
     <public type="style" name="app_theme" id="0x7f080000" />
     <public type="style" name="app_theme_light" id="0x7f080001" />
-    <public type="style" name="ripple" id="0x7f080004" />
-    <public type="style" name="ripple_borderless" id="0x7f080005" />
     <public type="style" name="alert_dialog_style" id="0x7f080002" />
     <public type="style" name="alert_dialog_style_light" id="0x7f080003" />
-    <public type="color" name="highlight_dark_red" id="0x7f090003" />
+    <public type="style" name="ripple" id="0x7f080004" />
+    <public type="style" name="ripple_borderless" id="0x7f080005" />
     <public type="color" name="color_accent" id="0x7f090000" />
     <public type="color" name="color_primary" id="0x7f090001" />
     <public type="color" name="color_primary_dark" id="0x7f090002" />
+    <public type="color" name="highlight_dark_red" id="0x7f090003" />
     <public type="menu" name="menu_main" id="0x7f0a0000" />
     <public type="menu" name="menu_main_dev" id="0x7f0a0001" />
     <public type="id" name="rl_batch_rename" id="0x7f0b0000" />
