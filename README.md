@@ -8,7 +8,7 @@ apktool b .\ApkChecker
 可在 .\\ApkChecker\\dist 目录下得到未签名的apk文件。
 然后在该目录下使用JDK提供的签名工具将其签名后即可安装使用。
 ```
-keytool -genkey -alias key.keystore -keyalg RSA -validity 30000 -keystore key.keystore
+keytool -genkey -alias alias -keyalg RSA -validity 30000 -keystore key.keystore
 jarsigner -verbose -keystore key.keystore -signedjar apkchecker-signed.apk apkchecker.apk key.keystore
 ```
 ## Develop

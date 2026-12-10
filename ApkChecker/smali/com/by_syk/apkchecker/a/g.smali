@@ -348,6 +348,16 @@
     goto :goto_0
 
     :sswitch_24
+    const-string v0, "Android 17 CinnamonBun"
+
+    goto :goto_0
+
+    :sswitch_25
+    const-string v0, "Android 18 preview"
+
+    goto :goto_0
+
+    :sswitch_26
     const-string v0, "???"
 
     goto :goto_0
@@ -390,6 +400,8 @@
         0x22 -> :sswitch_21
         0x23 -> :sswitch_22
         0x24 -> :sswitch_23
-        0x2710 -> :sswitch_24
+        0x25 -> :sswitch_24
+        0x26 -> :sswitch_25
+        0x2710 -> :sswitch_26
     .end sparse-switch
 .end method
