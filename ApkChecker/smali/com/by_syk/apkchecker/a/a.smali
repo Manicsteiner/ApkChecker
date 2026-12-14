@@ -480,7 +480,7 @@
 .end method
 
 .method private b(Z)V
-    .locals 11
+    .locals 12
 
     const/4 v6, 0x3
 
@@ -534,7 +534,7 @@
 
     iget-object v0, p0, Lcom/by_syk/apkchecker/a/a;->I:Landroid/text/SpannableStringBuilder;
 
-    const-string v1, "armeabi/armeabi-v7a/arm64-v8a\nx86/x86_64\nmips/mips64"
+    const-string v1, "armeabi/armeabi-v7a/arm64-v8a\nx86/x86_64\nmips/mips64\nriscv64"
 
     invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
@@ -721,6 +721,20 @@
 
     goto :goto_5
 
+    :sswitch_7
+    
+    const-string v10, "riscv64"
+    
+    invoke-virtual {v2, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    
+    move-result v2
+    
+    if-eqz v2, :cond_4
+    
+    const/4 v0, 0x7
+    
+    goto :goto_5
+
     :pswitch_0
     or-int/lit8 v0, v3, 0x70
 
@@ -770,13 +784,20 @@
 
     goto :goto_4
 
+    :pswitch_7
+    or-int/lit16 v0, v3, 0x80
+    
+    int-to-byte v0, v0
+    
+    goto :goto_4
+
     :cond_6
     if-nez v3, :cond_7
 
-    const/16 v3, 0x7f
+    const/16 v3, 0xff
 
     :cond_7
-    const/16 v0, 0xe
+    const/16 v0, 0x10
 
     new-array v1, v0, [I
 
@@ -785,7 +806,7 @@
     move v0, v4
 
     :goto_6
-    const/4 v4, 0x7
+    const/16 v4, 0x8
 
     if-ge v0, v4, :cond_9
 
@@ -793,30 +814,35 @@
 
     ushr-int/2addr v4, v0
 
+    if-nez v4, :cond_bits_ok
+    
+    const/16 v4, 0x80
+    
+    :cond_bits_ok
     and-int/2addr v4, v3
 
     if-nez v4, :cond_8
 
     iget-object v4, p0, Lcom/by_syk/apkchecker/a/a;->I:Landroid/text/SpannableStringBuilder;
 
-    new-instance v5, Landroid/text/style/StrikethroughSpan;
-
-    invoke-direct {v5}, Landroid/text/style/StrikethroughSpan;-><init>()V
-
-    mul-int/lit8 v6, v0, 0x2
-
-    aget v6, v1, v6
-
+    new-instance v6, Landroid/text/style/StrikethroughSpan;
+    
+    invoke-direct {v6}, Landroid/text/style/StrikethroughSpan;-><init>()V
+    
     mul-int/lit8 v7, v0, 0x2
-
-    add-int/lit8 v7, v7, 0x1
-
+    
     aget v7, v1, v7
-
-    const/16 v8, 0x21
-
-    invoke-virtual {v4, v5, v6, v7, v8}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
-
+    
+    mul-int/lit8 v8, v0, 0x2
+    
+    add-int/lit8 v8, v8, 0x1
+    
+    aget v8, v1, v8
+    
+    const/16 v9, 0x21
+    
+    invoke-virtual {v4, v6, v7, v8, v9}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+    
     :cond_8
     add-int/lit8 v0, v0, 0x1
 
@@ -877,6 +903,7 @@
         0x1c976 -> :sswitch_3
         0x33249f -> :sswitch_5
         0x8ab4d72 -> :sswitch_1
+        0x48368d8d -> :sswitch_7
         0x5553f3ec -> :sswitch_2
     .end sparse-switch
 
@@ -889,6 +916,7 @@
         :pswitch_4
         :pswitch_5
         :pswitch_6
+        :pswitch_7
     .end packed-switch
 
     :array_0
@@ -907,6 +935,8 @@
         0x2d
         0x2e
         0x34
+        0x35
+        0x3c
     .end array-data
 .end method
 
